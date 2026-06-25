@@ -1,0 +1,12 @@
+# 敏感信息
+.env
+
+# PDF 文件（体积大）
+*.pdf
+
+# 向量数据库（二进制）
+chroma_db/
+
+# Python 缓存
+__pycache__/
+*.pyc

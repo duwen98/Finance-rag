@@ -1,0 +1,19 @@
+import os
+from zai import ZhipuAiClient
+client = ZhipuAiClient(api_key=os.environ.get("ZHIPU_API_KEY"))
+# 把两句话变成向量（新模型 embedding-3）
+response = client.embeddings.create(
+    model="embedding-3",
+    input=[
+        "茅台五粮液都是白酒",
+        "M2增速反映货币政策",
+    ],
+)
+
+# 返回结构：response.data[0].embedding 是 2048 个数字（默认维度）
+v1 = response.data[0].embedding
+v2 = response.data[1].embedding
+
+print(f"句子1向量前5个数: {v1[:5]}")
+print(f"句子2向量前5个数: {v2[:5]}")
+print(f"向量维度: {len(v1)}")
